@@ -1,0 +1,32 @@
+{
+  "name": "autorobot",
+  "version": "1.0.0",
+  "description": "",
+  "license": "ISC",
+  "author": "Pham Duy Khang",
+  "type": "commonjs",
+  "main": "server.js",
+  "scripts": {
+    "test": "echo \"Error: no test specified\" && exit 1",
+    "start": "node server.js",
+    "dev": "nodemon server.js"
+  },
+  "devDependencies": {
+    "nodemon": "^1.14.10"
+  },
+  "dependencies": {
+    "bcrypt": "^6.0.0",
+    "cors": "^2.8.6",
+    "dotenv": "^18.0.6",
+    "express": "^5.2.1",
+    "mongoose": "^9.11.1"
+  },
+  "allowScripts": {
+    "nodemon@1.14.10": true,
+    "cors@2.8.6": true,
+    "dotenv@18.0.6": true,
+    "express@5.2.1": true,
+    "mongoose@9.11.1": true,
+    "bcrypt@6.0.0": true
+  }
+}
