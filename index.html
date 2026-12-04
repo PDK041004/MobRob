@@ -250,125 +250,125 @@
         });
 
     </script>
-    // <script>
-    //     const socket = io();
-    //     function sendCommand(action, value) {
-    //         const data = {
-    //             command: action,
-    //             robotId: document.getElementById("robot-selector").value
-    //         }
-    //         fetch('/commands/send-command', {
-    //             method: 'POST',
-    //             headers: { 'Content-Type': 'application/json' },
-    //             body: JSON.stringify(data)
-    //         })
-    //         .then(response => response.json())
-    //         .then(data => {
-    //             // alert(data.message);
-    //             socket.emit('robot_command', { action: action, value: value });
-    //         })
-    //         .catch(error => {
-    //             console.error('Error sending command:', error);
-    //         });
+    <script>
+        const socket = io();
+        function sendCommand(action, value) {
+            const data = {
+                command: action,
+                robotId: document.getElementById("robot-selector").value
+            }
+            fetch('/commands/send-command', {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify(data)
+            })
+            .then(response => response.json())
+            .then(data => {
+                // alert(data.message);
+                socket.emit('robot_command', { action: action, value: value });
+            })
+            .catch(error => {
+                console.error('Error sending command:', error);
+            });
             
-    //     }
+        }
 
-    //     // Thiết lập các hàm hiển thị
-    //     var direction = document.querySelector('.direction');
-    //     var opMode = document.querySelector('.op-mode');
-    //     var speedDisplay = document.querySelector('.speed');
+        // Thiết lập các hàm hiển thị
+        var direction = document.querySelector('.direction');
+        var opMode = document.querySelector('.op-mode');
+        var speedDisplay = document.querySelector('.speed');
 
-    //     function sendStatus(command, display_text) {
-    //         var url = '/' + command;
-    //         direction.textContent = display_text;
-    //         sendCommand(command, display_text);
+        function sendStatus(command, display_text) {
+            var url = '/' + command;
+            direction.textContent = display_text;
+            sendCommand(command, display_text);
 
-    //         fetch(url).catch(err => {
-    //             direction.textContent = 'Error';
-    //             console.error(err);
-    //         });
-    //     }
+            fetch(url).catch(err => {
+                direction.textContent = 'Error';
+                console.error(err);
+            });
+        }
 
-    //     function sendOpMode(command, display_text) {
-    //         var url = '/' + command;
-    //         opMode.textContent = display_text;
-    //         sendCommand(command, display_text);
+        function sendOpMode(command, display_text) {
+            var url = '/' + command;
+            opMode.textContent = display_text;
+            sendCommand(command, display_text);
 
-    //         fetch(url).catch(err => {
-    //             opMode.textContent = 'Error';
-    //             console.error(err);
-    //         });
-    //     }
+            fetch(url).catch(err => {
+                opMode.textContent = 'Error';
+                console.error(err);
+            });
+        }
 
-    //     function sendSpeed(command, display_text) {
-    //         var url = '/' + command;
-    //         speedDisplay.textContent = display_text;
-    //         sendCommand(command, display_text);
+        function sendSpeed(command, display_text) {
+            var url = '/' + command;
+            speedDisplay.textContent = display_text;
+            sendCommand(command, display_text);
 
-    //         fetch(url).catch(err => {
-    //             speedDisplay.textContent = 'Error';
-    //             console.error(err);
-    //         });
-    //     }
+            fetch(url).catch(err => {
+                speedDisplay.textContent = 'Error';
+                console.error(err);
+            });
+        }
 
-    //     let moving = false;
+        let moving = false;
 
-    //     // Thiết lập các nút điều khiển hướng
-    //     var controlButtons = document.querySelectorAll('button[data-dir-imput]');
+        // Thiết lập các nút điều khiển hướng
+        var controlButtons = document.querySelectorAll('button[data-dir-imput]');
 
-    //     controlButtons.forEach(button => {
-    //         const command = button.dataset.cmd;
-    //         const text = button.dataset.text;
+        controlButtons.forEach(button => {
+            const command = button.dataset.cmd;
+            const text = button.dataset.text;
 
-    //         // Khi đang giữ nút → truyền lệnh di chuyển
-    //         button.addEventListener('mousedown', () => {
-    //             moving = true;
-    //             sendStatus(command, text);
-    //         });
+            // Khi đang giữ nút → truyền lệnh di chuyển
+            button.addEventListener('mousedown', () => {
+                moving = true;
+                sendStatus(command, text);
+            });
 
-    //         button.addEventListener('touchstart', () => {
-    //             moving = true;
-    //             sendStatus(command, text);
-    //         });
+            button.addEventListener('touchstart', () => {
+                moving = true;
+                sendStatus(command, text);
+            });
 
-    //         // Khi đã dừng giữ nút → truyền lệnh dừng di chuyển
-    //         const stopMoving = () => {
-    //             if(moving) {
-    //                 moving = false;
-    //                 sendStatus('stop', 'Idle');
-    //             }
-    //         };
+            // Khi đã dừng giữ nút → truyền lệnh dừng di chuyển
+            const stopMoving = () => {
+                if(moving) {
+                    moving = false;
+                    sendStatus('stop', 'Idle');
+                }
+            };
 
-    //         button.addEventListener('mouseup', stopMoving);
-    //         button.addEventListener('mouseleave', stopMoving);
-    //         button.addEventListener('touchend', stopMoving);
-    //         button.addEventListener('touchcancel', stopMoving);
-    //     });
+            button.addEventListener('mouseup', stopMoving);
+            button.addEventListener('mouseleave', stopMoving);
+            button.addEventListener('touchend', stopMoving);
+            button.addEventListener('touchcancel', stopMoving);
+        });
 
-    //     // Thiết lập các nút chế độ hoạt động
-    //     var opModeButtons = document.querySelectorAll('button[data-cmd-stop]');
-    //     opModeButtons.forEach(button => {
-    //         button.onclick = () => {
-    //             sendOpMode(button.dataset.cmdStop, button.dataset.text);
-    //         };
-    //     });
+        // Thiết lập các nút chế độ hoạt động
+        var opModeButtons = document.querySelectorAll('button[data-cmd-stop]');
+        opModeButtons.forEach(button => {
+            button.onclick = () => {
+                sendOpMode(button.dataset.cmdStop, button.dataset.text);
+            };
+        });
 
-    //     // Thiết lập thanh trượt tốc độ
-    //     var speedSlider = document.querySelector('.speed-slider input');
-    //     speedSlider.addEventListener('input', () => {
-    //         sendSpeed('speed/' + speedSlider.value, speedSlider.value);
-    //     });
+        // Thiết lập thanh trượt tốc độ
+        var speedSlider = document.querySelector('.speed-slider input');
+        speedSlider.addEventListener('input', () => {
+            sendSpeed('speed/' + speedSlider.value, speedSlider.value);
+        });
 
-    //     // Xử lý trường hợp người dùng không tương tác với trang web
-    //     // document.addEventListener('visibilitychange', () => {
-    //     //     if (document.hidden) {
-    //     //         sendCommand('stop', 'Idle');
-    //     //     }
-    //     // });
+        //Xử lý trường hợp người dùng không tương tác với trang web
+        document.addEventListener('visibilitychange', () => {
+            if (document.hidden) {
+                sendCommand('stop', 'Idle');
+            }
+        });
 
-    //     // window.addEventListener('blur', () => {
-    //     //     sendCommand('stop', 'Idle');
-    //     // });
-    // </script>
+        window.addEventListener('blur', () => {
+            sendCommand('stop', 'Idle');
+        });
+    </script>
 </body>
 </html>
