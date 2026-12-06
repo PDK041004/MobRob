@@ -1,7 +1,6 @@
 * {
    font-family: Consolas, sans-serif;
 }
-
 body {
    display: flex;
    flex-direction: column;
@@ -10,19 +9,17 @@ body {
    background-color: #838282;
    padding: 20px 20px;
 }
-
 .container {
-   width: 500px;
-   height: 500px;
+   width: 800px;
+   height: 800px;
    display: flex;
    flex-direction: column;
    background-color: #ffffff;
    border: 7px solid #b2b2b2;
    position: relative;
 }
-
 .container > header {
-   width: 500px;
+   width: 800px;
    height: auto;
    margin-bottom: 30px;
    padding: 10px 0px;
@@ -35,9 +32,8 @@ body {
    top: 0px;
    z-index: 0;
 }
-
 .container > footer {
-   width: 480px;
+   width: 780px;
    height: auto;
    background-color: #dcdcdc;
    padding: 12px 10px;
@@ -49,7 +45,6 @@ body {
    bottom: 0px;
    z-index: 0;
 }
-
 .container > .content {
    display:flex;
    justify-content: center;
@@ -57,7 +52,6 @@ body {
    align-items: center;
    position: relative;
 }
-
 .D-pad {
    padding: 7px 7px;
    display: flex;
@@ -71,28 +65,25 @@ body {
    top: 100px;
    left: 17px;
 }
-
 .D-pad button {
-   width: 40px;
-   height: 40px;
+   width: 60px;
+   height: 60px;
    margin: 2px 2px;
    background-color: #303030;
    border: 3px solid #818181;
    font-weight: bolder;
-   font-size: 24px;
+   font-size: 32px;
    color: #ffffff;
    text-align: center;
    vertical-align: middle;
    transition: 1s;
 }
-
 .D-pad button:hover {
    cursor: pointer;
    background-color: #767676;
    border: 3px solid #b5b5b5;
    color: #ffffff;
 }
-
 .D-pad .middle-row {
    display: flex;
    flex-direction: row;
@@ -100,16 +91,14 @@ body {
    align-items: center;
    background-color: #dcdcdc;
 }
-
 .D-pad .middle-row > .center-block {
-   width: 35px;
-   height: 35px;
+   width: 55px;
+   height: 55px;
    margin: 5px 5px;
    background-color: #dcdcdc;
 }
-
 .status-display {
-   width: 200px;
+   width: 400px;
    height: auto;
    margin: 0px 20px;
    margin-top: 20px;
@@ -123,9 +112,8 @@ body {
    top: 155px;
    right: 0px;
 }
-
 .mode {
-   width: 200px;
+   width: 400px;
    height: auto;
    margin: 10px 0px;
    padding: 10px 10px;
@@ -137,7 +125,6 @@ body {
    top: 90px;
    right: 20px;
 }
-
 .mode > button {
    width: 70px;
    height: 30px;
@@ -146,14 +133,26 @@ body {
    border: 3px solid #818181;
    font-size: 16px;
    color: #ffffff;
-   transition: 1s;
+   transition: 0.25s;
 }
-
 .mode > button:hover {
    background-color: #767676;
    border: 3px solid #b5b5b5;
 }
-
+.mode > select {
+   width: 100px;
+   height: 30px;
+   margin: 0px 5px;
+   background-color: #303030;
+   border: 3px solid #818181;
+   font-size: 16px;
+   color: #ffffff;
+   transition: 0.25s;
+}
+.mode > select:hover {
+   background-color: #767676;
+   border: 3px solid #b5b5b5;
+}
 .speed-slider {
    padding: 10px 15px;
    background-color: #dcdcdc;

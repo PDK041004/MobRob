@@ -1,0 +1,188 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <script src="http://cdn.socket.io/socket.io-3.0.0.js"></script>
+    <link rel="stylesheet" href="../public/style_sheets/plain.css">
+    <title>Mobile robot control interface</title>
+    <!-- <style>
+        
+    </style> -->
+</head>
+<body>
+    <div class="container">
+        <header>WEB SERVER ĐIỀU KHIỂN MOBILE ROBOT</header>
+        <div class="content">
+            <div></div>
+            <div class="D-pad">
+                <button type="forward" data-dir-imput="move_forward" data-text="Move forward" onmousedown="sendCommand('move_forward')" onmouseup="sendCommand('stop')">🞁</button>
+                <div class="middle-row">
+                    <div class="middle-row-button"><button type="left" data-dir-imput="turn_left" data-text="Turn left" onmousedown="sendCommand('turn_left')" onmouseup="sendCommand('stop')">🞀</button></div>
+                    <div class="center-block"></div>
+                    <div class="middle-row-button"><button type="right" data-dir-imput="turn_right" data-text="Turn right" onmousedown="sendCommand('turn_right')" onmouseup="sendCommand('stop')">🞂</button></div>
+                </div>
+                <button type="backward" data-dir-imput="move_back" data-text="Move backward" onmousedown="sendCommand('move_back')" onmouseup="sendCommand('stop')">🞃</button>
+            </div>
+            <div class="mode">
+                <select id="robot-selector">
+                    <option value="r001">Robot 1</option>
+                </select>
+                <button data-cmd-stop="auto" data-text="Auto pilot">Auto</button>
+                <button data-cmd-stop="manual" data-text="Manual control">Manual</button>
+            </div>
+            <div class="speed-slider">
+                <label>Speed: 
+                    <input type="range" min="0" max="255" value="128"
+                        oninput="setSpeed(this.value)">
+                </label>
+            </div>
+            <div class="status-display">
+                <label>Status: <span class="direction">Idle</span></br></label>
+                <label></label>Mode: <span class="op-mode">Manual control</span></br></label>
+                <label>Speed: <span class="speed">128</span></br></label>
+            </div>
+        </div>
+        <footer>Lớp học phần IOT - Nhóm BTL 10</footer>
+    </div>
+
+    <script>
+        const socket = io();
+        async function sendCommand(command) {
+            // e.preventDefault();
+            const data = {
+                command: command,
+                robotId: document.getElementById("robot-selector").value
+            }
+            const res = await fetch("/commands/send-command", {
+                method: "POST",
+                headers: { "Content-Type": "application/json" },
+                body: JSON.stringify(data)
+            });
+            const obj = await res.json();
+            socket.emit('robot_command', { action: command });
+            if(res.status !== 201) alert(obj.message);
+        }
+    </script>
+    <script>
+        // const socket = io();
+        // function sendCommand(action, value) {
+        //     const data = {
+        //         command: action,
+        //         robotId: document.getElementById("robot-selector").value
+        //     }
+        //     fetch('/commands/send-command', {
+        //         method: 'POST',
+        //         headers: { 'Content-Type': 'application/json' },
+        //         body: JSON.stringify(data)
+        //     })
+        //     .then(response => response.json())
+        //     .then(data => {
+        //         // alert(data.message);
+        //         socket.emit('robot_command', { action: action, value: value });
+        //     })
+        //     .catch(error => {
+        //         console.error('Error sending command:', error);
+        //     });
+            
+        // }
+
+        // // Thiết lập các hàm hiển thị
+        // var direction = document.querySelector('.direction');
+        // var opMode = document.querySelector('.op-mode');
+        // var speedDisplay = document.querySelector('.speed');
+
+        // function sendStatus(command, display_text) {
+        //     var url = '/' + command;
+        //     direction.textContent = display_text;
+        //     sendCommand(command, display_text);
+
+        //     fetch(url).catch(err => {
+        //         direction.textContent = 'Error';
+        //         console.error(err);
+        //     });
+        // }
+
+        // function sendOpMode(command, display_text) {
+        //     var url = '/' + command;
+        //     opMode.textContent = display_text;
+        //     sendCommand(command, display_text);
+
+        //     fetch(url).catch(err => {
+        //         opMode.textContent = 'Error';
+        //         console.error(err);
+        //     });
+        // }
+
+        // function sendSpeed(command, display_text) {
+        //     var url = '/' + command;
+        //     speedDisplay.textContent = display_text;
+        //     sendCommand(command, display_text);
+
+        //     fetch(url).catch(err => {
+        //         speedDisplay.textContent = 'Error';
+        //         console.error(err);
+        //     });
+        // }
+
+        // let moving = false;
+
+        // // Thiết lập các nút điều khiển hướng
+        // var controlButtons = document.querySelectorAll('button[data-dir-imput]');
+
+        // controlButtons.forEach(button => {
+        //     const command = button.dataset.cmd;
+        //     const text = button.dataset.text;
+
+        //     // Khi đang giữ nút → truyền lệnh di chuyển
+        //     button.addEventListener('mousedown', () => {
+        //         moving = true;
+        //         sendStatus(command, text);
+        //     });
+
+        //     button.addEventListener('touchstart', () => {
+        //         moving = true;
+        //         sendStatus(command, text);
+        //     });
+
+        //     // Khi đã dừng giữ nút → truyền lệnh dừng di chuyển
+        //     const stopMoving = () => {
+        //         if(moving) {
+        //             moving = false;
+        //             sendStatus('stop', 'Idle');
+        //         }
+        //     };
+
+        //     button.addEventListener('mouseup', stopMoving);
+        //     button.addEventListener('mouseleave', stopMoving);
+        //     button.addEventListener('touchend', stopMoving);
+        //     button.addEventListener('touchcancel', stopMoving);
+        // });
+
+        // // Thiết lập các nút chế độ hoạt động
+        // var opModeButtons = document.querySelectorAll('button[data-cmd-stop]');
+        // opModeButtons.forEach(button => {
+        //     button.onclick = () => {
+        //         sendOpMode(button.dataset.cmdStop, button.dataset.text);
+        //     };
+        // });
+
+        // // Thiết lập thanh trượt tốc độ
+        // var speedSlider = document.querySelector('.speed-slider input');
+        // speedSlider.addEventListener('input', () => {
+        //     sendSpeed('speed/' + speedSlider.value, speedSlider.value);
+        // });
+
+        // //Xử lý trường hợp người dùng không tương tác với trang web
+        // document.addEventListener('visibilitychange', () => {
+        //     if (document.hidden) {
+        //         sendCommand('stop', 'Idle');
+        //     }
+        // });
+
+        // window.addEventListener('blur', () => {
+        //     sendCommand('stop', 'Idle');
+        // });
+    </script>
+</body>
+</html>

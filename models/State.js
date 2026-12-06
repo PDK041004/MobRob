@@ -5,7 +5,8 @@ const Schema = mongoose.Schema;
 const stateSchema = new Schema({
    robotId: {
       type: String,
-      required: true
+      required: true,
+      key: true
    },
    autoPilot: {
       type: Boolean,
