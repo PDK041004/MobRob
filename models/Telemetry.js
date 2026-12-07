@@ -1,12 +1,8 @@
-const mongoose = require("mongoose");
+const mongoose = require('mongoose');
 const Schema = mongoose.Schema;
 
 const telemetrySchema = new Schema({
       robotId: {
-      type: String,
-      required: true
-   },
-   topic: {
       type: String,
       required: true
    },

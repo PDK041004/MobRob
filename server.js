@@ -5,6 +5,7 @@ const app = express();
 const cors = require("cors")
 const corsOptions = require(path.join(__dirname, "configs", "corsOptions"));
 const mongoose = require("mongoose");
+const broker = require(path.join(__dirname, "configs", "broker"));
 const connection = require(path.join(__dirname, "configs", "database"));
 const telemetry = require(path.join(__dirname, "models", "Telemetry"));
 const port = 8000;
@@ -24,6 +25,8 @@ app.use("/public", express.static(path.join(__dirname, "public")));
 app.use("/", require(path.join(__dirname, "routes", "root")));
 
 app.use("/commands", require(path.join(__dirname, "routes", "api", "command")));
+
+app.use("/telemetry", require(path.join(__dirname, "routes", "api", "telemetry")));
 
 app.all("{*any}", (req, res) => {
    res.status(404);

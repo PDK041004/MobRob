@@ -1,4 +1,3 @@
-const { auto } = require('async');
 const mongoose = require('mongoose');
 const Schema = mongoose.Schema;
 
@@ -6,7 +5,7 @@ const stateSchema = new Schema({
    robotId: {
       type: String,
       required: true,
-      key: true
+      key: 'robotId'
    },
    autoPilot: {
       type: Boolean,
