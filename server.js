@@ -28,6 +28,8 @@ app.use("/commands", require(path.join(__dirname, "routes", "api", "command")));
 
 app.use("/telemetry", require(path.join(__dirname, "routes", "api", "telemetry")));
 
+app.use("/state", require(path.join(__dirname, "routes", "api", "state")));
+
 app.all("{*any}", (req, res) => {
    res.status(404);
    if(req.accepts('html')) {

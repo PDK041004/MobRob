@@ -2,7 +2,6 @@ const path = require("path");
 const mqtt = require("mqtt");
 const Telemetry = require(path.join(__dirname, "..", "models", "Telemetry"));
 const State = require(path.join(__dirname, "..", "models", "State"));
-const Command = require(path.join(__dirname, "..", "models", "Command"));
 
 /* <========== Client Info ==========> */
 const clientId = "client" + Math.random().toString(16).substring(2, 8) // Randomly generated client ID (required for connection)
@@ -84,21 +83,6 @@ mqttClient.on('message', async (topic, payload) => {
          await console.log(`${type} data:`, data);
       }
    } catch (err) { console.error('MQTT message handler error', err); }
-});
-
-// const newCommand = Command.findOne({ robotId }).sort({ createdAt: -1 });
-mqttClient.publish(commandTopic, "set_speed:128", { qos: 1 }, (err) => {
-   if(err) {
-      console.error('Publish error', err);
-      // socket.emit('cmdStatus', { ok: false, err });
-   } else {
-      console.log(`Published "set_speed:128" to ${commandTopic}`);
-      // socket.emit('cmdStatus', { ok: true, topic: commandTopic, cmd });
-      // also log command
-      // if(logsCollection) {
-      //    logsCollection.insertOne({ robotId, type: 'command', command, ts: new Date() }).catch(console.error);
-      // }
-   }
 });
 
 module.exports = mqttClient;
